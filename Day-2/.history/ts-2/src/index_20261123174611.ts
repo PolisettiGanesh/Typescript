@@ -1,0 +1,6 @@
+const message:string = "This is Day-2 of Typescript"
+const num:number = 20;
+const isLoggedIn:boolean = true;
+const name:undefined = undefined;
+const num2:null = null;
+const id1:s

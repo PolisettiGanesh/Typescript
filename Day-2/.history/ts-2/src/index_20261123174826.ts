@@ -1,0 +1,10 @@
+const message:string = "This is Day-2 of Typescript"
+const num:number = 20;
+const isLoggedIn:boolean = true;
+const name:undefined = undefined;
+const data:null = null;
+const id1:symbol = Symbol("id1");
+const id2:symbol = Symbol("id2");
+const largeNum:
+
+

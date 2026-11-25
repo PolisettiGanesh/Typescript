@@ -1,0 +1,3 @@
+const message:string = "This is Day-2 of Typescript"
+const num:number = 20;
+const isLoggedIn:boolean 

@@ -1,0 +1,2 @@
+const message:string = "This is Day-2 of Typescript"
+const number
