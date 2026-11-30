@@ -1,0 +1,28 @@
+console.log('Typescript Day-3');
+
+// A primitive(or base) is a basic value that isn't an object.
+
+//  JavaScript has primitive values such as
+// 1. string
+// 2. number
+// 3. boolean
+// 4. bigint
+// 5. symbol
+// 6. null
+// 7. undefined.
+
+// These become the building blocks for more advanced types such as
+
+// objects
+// unions
+// generics
+// and conditional types.
+
+const name:string = "Ganesh";
+const num:number = 100;
+const isLoggedIn:boolean = true;
+
+console.log(name,num,isLoggedIn);
+
+//string
+const name:

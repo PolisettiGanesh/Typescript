@@ -1,0 +1,17 @@
+console.log('Arrays');
+
+const products = [
+    "laptop",
+    "TV",
+    "Mobile",
+    "Keyboard"
+]
+//products.push(123); // error : only string values push into his array
+
+const numbers:number[] = [1,2,3,4,5,6];
+const names:string [] = ["Alice","bob","charlie","Tej"];
+const flags:boolean[] = [true,false,true,true,false];
+
+console.log(numbers);
+console.log(numbers);
+console.log(numbers);

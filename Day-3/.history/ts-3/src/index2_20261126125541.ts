@@ -1,0 +1,2 @@
+let name:unknown = "Ganesh";
+

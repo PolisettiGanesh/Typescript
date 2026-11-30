@@ -1,0 +1,40 @@
+console.log('Arrays');
+
+const products = [
+    "laptop",
+    "TV",
+    "Mobile",
+    "Keyboard"
+]
+//products.push(123); // error : only string values push into his array
+
+const numbers:number[] = [1,2,3,4,5,6];
+const names:string [] = ["Alice","bob","charlie","Tej"];
+const flags:boolean[] = [true,false,true,true,false];
+
+console.log(numbers);
+console.log(names);
+console.log(flags);
+
+// // errors not valid ❌
+// numbers.push('123')
+// names.push(123);
+// flags.push('99.99');
+
+// using generics also we can create arrays
+
+const allNames: Array<string> = ['Apple,Banana','carrot','brinjal'];
+console.log(allNames);
+
+//instead of this approach follow another approach after this
+
+//const items = [];
+
+const items:string[] = [];
+items.push('Gani');
+items.push('Yash');
+items.push('Jash');
+console.log(items);
+
+
+function printNames(names: readonly string[])

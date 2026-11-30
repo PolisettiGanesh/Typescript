@@ -1,0 +1,181 @@
+console.log('Arrays');
+
+const products = [
+    "laptop",
+    "TV",
+    "Mobile",
+    "Keyboard"
+]
+//products.push(123); // error : only string values push into his array
+
+const numbers:number[] = [1,2,3,4,5,6];
+const names:string [] = ["Alice","bob","charlie","Tej"];
+const flags:boolean[] = [true,false,true,true,false];
+
+console.log(numbers);
+console.log(names);
+console.log(flags);
+
+// // errors not valid ❌
+// numbers.push('123')
+// names.push(123);
+// flags.push('99.99');
+
+// using generics also we can create arrays
+
+const allNames: Array<string> = ['Apple,Banana','carrot','brinjal'];
+console.log(allNames);
+
+//instead of this approach follow another approach after this
+
+//const items = [];
+
+const items:string[] = [];
+items.push('Gani');
+items.push('Yash');
+items.push('Jash');
+console.log(items);
+
+
+//This is Valid ✅
+// function printNames(names: readonly string[]){
+//     console.log(names.join(','));
+// }
+// printNames(['A','B','C','D'])
+
+function printNames(names: readonly string[]){
+    console.log(names.join(','));
+   // names.push('E')//error : we cannot add element it is read only but we can read that array elements so used join method it doesn't effect main array right
+}
+printNames(['A','B','C','D'])
+
+
+const mixedArray : (string | number | boolean)[] = ["Apple",123,false,true,"Banana"];
+console.log(mixedArray);
+mixedArray.push(false);
+mixedArray.push("Pine");
+mixedArray.push("Water Melon");
+//mixedArray.push(new Date()); // error  only string,number and boolean type values only push remaining type cannot able to push into array
+
+console.log(mixedArray);
+
+
+
+//Object Types
+
+const user = {
+    id:1,
+    name:"Ganesh",
+    active:true
+}
+//console.log(user);
+
+type User = {
+    id:number,
+    name:string,
+    active:boolean
+}
+function userDetails(user:User):void{
+    console.log(user.id);
+    console.log(user.name);
+    console.log(user.active);
+}
+userDetails(user);
+
+// For this user obj example we need to pass all obj properties otherwise dont accept error will come
+//user.address = "Hyd"; // not allowed error
+
+type Emp = {
+    id:number,
+    name:string,
+    nickName?: string
+}
+
+const employee:Emp = {
+    id:78,
+    name:'Yash',
+    nickName:'bonda'
+}
+console.log(employee);
+console.log(employee.name)
+console.log(employee.nickName);
+
+const employee1 : Emp = {
+    id:101,
+    name:'Jash',
+}
+console.log(employee1);
+employee1.nickName = 'Jai';
+console.log(employee1);
+
+function printEmployeeDetails(emp:Emp):void{
+    if(emp.nickName){
+        console.log(emp.nickName);
+    }
+}
+printEmployeeDetails({
+    id:1,
+    name:'monish',
+})
+
+printEmployeeDetails({
+    id:1,
+    name:'Jagadheesh',
+    nickName:'jaggu'
+})
+
+type Person = {
+    readonly id : number,
+    name :string,
+    gender:string,
+    isLoggedIn:boolean
+
+}
+const person:Person = {
+    id:20,
+    name:'Rajesh',
+    gender:'Male',
+    isLoggedIn:true
+}
+console.log(person);
+
+// person.id = 20; // error : because readonly property
+
+person.name = "Ramu";
+console.log(person);
+
+
+// Nested Object types
+
+type Address = {
+    city:string,
+    country:string
+}
+type Artist = {
+    name:string,
+    address:Address
+}
+
+const artist1:Artist = {
+    name:'Sai',
+    address:{
+        city:'Kadapa',
+        country:'India'
+    }
+}
+
+console.log(artist1);
+console.log(artist1.address);
+
+const address1:Address = {
+    city:'Tirupathi',
+    country:'USA'
+}
+const artist2:Artist ={
+    name:'Loka',
+    address:address1
+}
+console.log(artist2.address.city);
+
+
+

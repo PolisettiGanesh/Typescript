@@ -1,0 +1,91 @@
+// let name:unknown = "Ganesh";
+
+// if(typeof name ==='string'){
+//     console.log(name.toUpperCase());
+// }
+
+// function greet():void{
+//     console.log('Good Morning !');
+// }
+
+// greet();
+
+
+// let data:any = "Hello";
+// console.log(data);
+
+// data=123;
+// console.log(data);
+
+// data = true;
+// console.log(data);
+
+// data = {
+//     name:'Ganesh',
+//     regNo:192311268
+// }
+// console.log(data);
+
+// data = [1,2,3,4,5];
+// console.log(data);
+
+// let user: any = {
+//     name: "Ravi",
+//     age: 25
+// };
+
+// console.log(user.name);
+// console.log(user.age);
+// console.log(user.email); // No TS error
+
+
+// // let message: any = "Hello TypeScript";
+
+// // console.log(message.toUpperCase());
+// // console.log(message.toLowerCase());
+// // console.log(message.length);
+
+
+
+// let message: any = "Hello";
+
+// //message.getAge(); // error
+// //message.calculateSalary(); //error
+
+// let greeting:string | number = "G";
+// console.log(greeting);
+
+
+// union types
+
+let userId: string | number = 123;
+console.log(userId);
+
+userId = '192311268';
+console.log(userId);
+
+
+// narrowing a Union
+function printId(id:string | number):void{
+    if(typeof id ==='string'){
+        console.log(id.toUpperCase());
+    }
+    else{
+        console.log(id.toFixed(2));
+    }
+}
+printId(12);
+printId('John');
+//printId(true);
+
+
+let value: number | string = 42; //  Here typescript won't convert number to string ,string to number whatever value given that takes here people mis understood
+
+
+//Literal Types
+
+let direction = "left" | "right";
+direction ="left";
+direction = "right";
+console.log(direction);
+

@@ -1,0 +1,194 @@
+// let name:unknown = "Ganesh";
+
+// if(typeof name ==='string'){
+//     console.log(name.toUpperCase());
+// }
+
+// function greet():void{
+//     console.log('Good Morning !');
+// }
+
+// greet();
+
+// let data:any = "Hello";
+// console.log(data);
+
+// data=123;
+// console.log(data);
+
+// data = true;
+// console.log(data);
+
+// data = {
+//     name:'Ganesh',
+//     regNo:192311268
+// }
+// console.log(data);
+
+// data = [1,2,3,4,5];
+// console.log(data);
+
+// let user: any = {
+//     name: "Ravi",
+//     age: 25
+// };
+
+// console.log(user.name);
+// console.log(user.age);
+// console.log(user.email); // No TS error
+
+// // let message: any = "Hello TypeScript";
+
+// // console.log(message.toUpperCase());
+// // console.log(message.toLowerCase());
+// // console.log(message.length);
+
+// let message: any = "Hello";
+
+// //message.getAge(); // error
+// //message.calculateSalary(); //error
+
+// let greeting:string | number = "G";
+// console.log(greeting);
+
+// union types
+
+let userId: string | number = 123;
+console.log(userId);
+
+userId = '192311268';
+console.log(userId);
+
+// narrowing a Union
+function printId(id: string | number): void {
+  if (typeof id === 'string') {
+    console.log(id.toUpperCase());
+  } else {
+    console.log(id.toFixed(2));
+  }
+}
+printId(12);
+printId('John');
+//printId(true);
+
+let value: number | string = 42; //  Here typescript won't convert number to string ,string to number whatever value given that takes here people mis understood
+
+//Literal Types
+
+let direction: 'left' | 'right';
+direction = 'left';
+direction = 'right';
+console.log(direction);
+
+//It won't allow any other literal
+//direction ="up";
+
+//Real life example
+
+let status: string;
+status = 'success';
+status = 'pending';
+status = 'fulfilled';
+console.log(status);
+
+let orderStatus: 'success' | 'pending' | 'fulfilled' | 'delivered';
+orderStatus = 'success';
+console.log(orderStatus);
+//orderStatus = 'banana';
+
+type OrderStatus = 'success' | 'pending' | 'fulfilled' | 'delivered';
+
+// let newStatus:OrderStatus = "banana"; //error
+let newStatus: OrderStatus = 'fulfilled';
+console.log(newStatus);
+
+/*
+Remember :
+-------------
+1. always use variable - camelCase
+    always when we define custom type use first Letter Capital
+*/
+type Signal = 'red' | 'yellow' | 'green';
+
+function setSignal(signal: Signal): void {
+  console.log(`signal is set to ${signal} !`);
+}
+setSignal('red');
+setSignal('yellow');
+setSignal('green');
+//setSignal('blue'); // error
+
+//I have created a type Alias the value of it is literal type it contains three values
+
+let person: string | number = 'Ganesh';
+let person1: string | number = 'Yash';
+let person2: string | number = 'Jash';
+console.log(person1);
+console.log(person2);
+console.log(person);
+
+// vs
+
+type Person = 'Ganesh' | 'Yash' | 'Jash';
+const id1: Person = 'Yash';
+const id2: Person = 'Ganesh';
+const id3: Person = 'Jash';
+console.log(id1);
+console.log(id2);
+console.log(id3);
+
+// Now Lets go type Aliases for Objects
+
+// type User = {
+//     id:number,
+//     name:string,
+//     address:string,
+//     isActive:boolean
+// }
+// const user:User = {
+//     id:1,
+//     name:'Ganesh';
+//     address:'T.sundupalle';
+//     isActive:true
+// }
+// console.log(user);
+
+//Real Life example
+
+type UserId = string | number;
+
+type User = {
+  id: UserId;
+  name: string;
+  email: string;
+  isActive: boolean;
+};
+// const user:User = {
+//     id:1,  // Here string allows as well as number allows other than that nothing type will allow
+//     name:'Yash',
+//     email:'yash@gmsil.com',
+//     isActive:true
+// }
+
+// const user:User = {
+//         id:'123',  // Here string allows as well as number allows other than that nothing type will allow
+//         name:'Yash',
+//         email:'yash@gmsil.com',
+//         isActive:true
+//     }
+//console.log(user);
+
+function userDetails(id: UserId): User {
+  return {
+    id,
+    name: 'Yash',
+    email: 'yash@gmsil.com',
+    isActive: true,
+  };
+}
+
+const data: User = userDetails(1);
+console.log(data);
+
+
+// In case in future we need to pass boolean as value that id then directly add type in userId variable type

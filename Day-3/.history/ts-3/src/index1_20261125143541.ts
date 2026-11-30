@@ -1,0 +1,9 @@
+console.log('Arrays');
+
+const products = [
+    "laptop",
+    "TV",
+    "Mobile",
+    "Keyboard"
+]
+
